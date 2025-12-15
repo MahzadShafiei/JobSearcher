@@ -2,4 +2,4 @@
 
 namespace JobSearcher.Core.Domain.Advertismenets.Events;
 
-public sealed record AdvertisementDeleted(Guid BusinessId) : IDomainEvent;
+public sealed record AdvertisementDeleted(Guid BusinessId, int Id) : IDomainEvent;

@@ -1,13 +1,21 @@
 ﻿using Zamin.Core.Domain.Entities;
 using JobSearcher.Core.Domain.Advertismenets.Events;
 using JobSearcher.Core.Domain.Advertismenets.Parameters;
+using JobSearcher.Core.Resources;
 
 namespace JobSearcher.Core.Domain.Advertismenets.Entities;
 
 public sealed class Advertisement : AggregateRoot<int>
 {
     #region Properties
-
+    public string Title { get; private set; }
+    public string Description { get; private set; }
+    public int CityId { get; private set; }
+    public int Salary { get; private set; }
+    public bool IsRemote { get; private set; }
+    public DateTime? PublishDate { get; private set; }
+    private List<Course> _courses;
+    public IReadOnlyCollection<Course> Courses => _courses;
     #endregion
 
     #region Constructors
@@ -17,20 +25,49 @@ public sealed class Advertisement : AggregateRoot<int>
     }
     public Advertisement(AdvertisementCreateParameter parameter)
     {
-        BusinessId = parameter.BusinessId;
-        AddEvent(new AdvertisementCreated(BusinessId.Value));
+        Title = parameter.Title;
+        Description = parameter.Description;
+        CityId = parameter.CityId;
+        Salary = parameter.Salary;
+        IsRemote = parameter.IsRemote;
+        AddEvent(new AdvertisementCreated(BusinessId.Value, Title, Description, CityId, Salary, IsRemote));
     }
     #endregion
 
     #region Commands
     public void Update(AdvertisementUpdateParameter parameter)
     {
-        AddEvent(new AdvertisementUpdated(BusinessId.Value));
+        Title = parameter.Title;
+        Description = parameter.Description;
+        CityId = parameter.CityId;
+        Salary = parameter.Salary;
+        IsRemote = parameter.IsRemote;
+        AddEvent(new AdvertisementUpdated(Id ,BusinessId.Value, Title, Description, CityId, Salary, IsRemote));
     }
 
     public void Delete()
     {
-        AddEvent(new AdvertisementDeleted(BusinessId.Value));
+        AddEvent(new AdvertisementDeleted(BusinessId.Value, Id));
+    }
+
+    public void Publish()
+    {
+        if(PublishDate.HasValue)
+        {
+            throw new Zamin.Core.Domain.Exceptions.InvalidEntityStateException(ProjectValidationError.VALIDATION_ERROR_NOT_VALID, nameof(PublishDate));
+        }
+        PublishDate = DateTime.Now;
+        AddEvent(new AdvertisementPublished(BusinessId.Value, Id, PublishDate.Value));
+    }
+
+    public void UnPublish()
+    {
+        if (!PublishDate.HasValue)
+        {
+            throw new Zamin.Core.Domain.Exceptions.InvalidEntityStateException(ProjectValidationError.VALIDATION_ERROR_NOT_VALID, nameof(PublishDate));
+        }
+        PublishDate = null;
+        AddEvent(new AdvertisementUnPublished(BusinessId.Value, Id));
     }
     #endregion
 }

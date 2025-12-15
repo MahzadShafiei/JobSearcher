@@ -1,11 +1,12 @@
 ﻿using Zamin.Core.RequestResponse.Commands;
-using JobSearcher.Core.Domain.Advertismenets.Parameters;
 
 namespace JobSearcher.Core.RequestResponse.Advertismenets.Commands.Create;
 
 public sealed class AdvertisementCreateCommand : ICommand<int>
 {
-    public Guid BusinessId { get; set; }
-
-    public AdvertisementCreateParameter ToParameter() => new(BusinessId);
+    public string Title { get; set; }
+    public string Description { get; set; }
+    public int CityId { get; set; }
+    public int Salary { get; set; }
+    public bool IsRemote { get; set; }
 }

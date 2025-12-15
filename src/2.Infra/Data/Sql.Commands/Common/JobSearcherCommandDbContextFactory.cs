@@ -9,7 +9,7 @@ public class JobSearcherCommandDbContextFactory : IDesignTimeDbContextFactory<Jo
     {
         var builder = new DbContextOptionsBuilder<JobSearcherCommandDbContext>();
 
-        builder.UseSqlServer("Server =.; Database=JobSearcherDb;User Id = ;Password = ; MultipleActiveResultSets = true; Encrypt = false");
+        builder.UseSqlServer("Server =.; Database=JobSearcherDb;User Id = sa;Password=sa; MultipleActiveResultSets=true; Encrypt = false");
 
         return new JobSearcherCommandDbContext(builder.Options);
     }

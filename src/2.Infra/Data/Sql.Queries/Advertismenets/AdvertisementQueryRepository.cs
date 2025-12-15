@@ -10,9 +10,9 @@ using JobSearcher.Infra.Data.Sql.Queries.Advertismenets.Entities;
 
 namespace JobSearcher.Infra.Data.Sql.Queries.Advertismenets;
 
-public class AdvertisementQueryRepository : BaseQueryRepository<JobSearcherCommandDbContextQueryDbContext>, IAdvertisementQueryRepository
+public class AdvertisementQueryRepository : BaseQueryRepository<JobSearcherQueryDbContext>, IAdvertisementQueryRepository
 {
-    public AdvertisementQueryRepository(JobSearcherCommandDbContextQueryDbContext dbContext) : base(dbContext)
+    public AdvertisementQueryRepository(JobSearcherQueryDbContext dbContext) : base(dbContext)
     {
     }
 

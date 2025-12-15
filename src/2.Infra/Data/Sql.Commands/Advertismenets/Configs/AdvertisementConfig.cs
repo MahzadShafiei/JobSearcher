@@ -10,5 +10,7 @@ public sealed class AdvertisementConfig : IEntityTypeConfiguration<Advertisement
     {
         builder.Property(c => c.BusinessId).IsRequired();
         builder.HasIndex(c => c.BusinessId).IsUnique();
+        builder.Property(c => c.Title).IsRequired().HasMaxLength(100);
+        builder.Property(c => c.Description).IsRequired().HasMaxLength(1000);
     }
 }

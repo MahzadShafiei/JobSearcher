@@ -5,6 +5,7 @@ using Zamin.Utilities;
 using JobSearcher.Core.Contracts.Advertismenets.Commands;
 using JobSearcher.Core.Domain.Advertismenets.Entities;
 using JobSearcher.Core.RequestResponse.Advertismenets.Commands.Update;
+using JobSearcher.Core.Domain.Advertismenets.Parameters;
 
 namespace JobSearcher.Core.ApplicationService.Advertismenets.Commands.Update;
 
@@ -27,7 +28,8 @@ public class AdvertisementUpdateHandler : CommandHandler<AdvertisementUpdateComm
             throw new InvalidEntityStateException("VALIDATION_ERROR_NOT_EXIST", nameof(entity));
         }
 
-        entity.Update(command.ToParameter());
+        var param = _zaminServices.MapperFacade.Map<AdvertisementUpdateCommand, AdvertisementUpdateParameter>(command);
+        entity.Update(param);
 
         await _commandRepository.CommitAsync();
 

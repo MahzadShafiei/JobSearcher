@@ -1,11 +1,13 @@
 ﻿using Zamin.Core.RequestResponse.Commands;
-using JobSearcher.Core.Domain.Advertismenets.Parameters;
 
 namespace JobSearcher.Core.RequestResponse.Advertismenets.Commands.Update;
 
 public sealed class AdvertisementUpdateCommand : ICommand
 {
     public int Id { get; set; }
-
-    public AdvertisementUpdateParameter ToParameter() => new();
+    public string Title { get; set; }
+    public string Description { get; set; }
+    public int CityId { get; set; }
+    public int Salary { get; set; }
+    public bool IsRemote { get; set; }
 }

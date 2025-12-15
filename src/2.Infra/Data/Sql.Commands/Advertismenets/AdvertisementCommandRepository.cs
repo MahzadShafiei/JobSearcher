@@ -6,9 +6,9 @@ using JobSearcher.Infra.Data.Sql.Commands.Common;
 namespace JobSearcher.Infra.Data.Sql.Commands.Advertismenets;
 
 public sealed class AdvertisementCommandRepository
-    : BaseCommandRepository<Advertisement, JobSearcherCommandDbContextCommandDbContext, int>, IAdvertisementCommandRepository
+    : BaseCommandRepository<Advertisement, JobSearcherCommandDbContext, int>, IAdvertisementCommandRepository
 {
-    public AdvertisementCommandRepository(JobSearcherCommandDbContextCommandDbContext dbContext) : base(dbContext)
+    public AdvertisementCommandRepository(JobSearcherCommandDbContext dbContext) : base(dbContext)
     {
     }
 }

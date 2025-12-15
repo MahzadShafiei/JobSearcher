@@ -64,10 +64,7 @@ public static class HostingExtensions
         
         //API Documentation
         builder.Services.AddZaminScalar(builder.Configuration, "Scalar");
-
-
-
-
+              
         return builder.Build();
     }
 
@@ -83,7 +80,7 @@ public static class HostingExtensions
         if (app.Environment.IsDevelopment())
         {
             app.MapOpenApi();
-            app.UseZaminScalar();
+            app.UseZaminScalar();            
         }
 
         app.UseStatusCodePages();
